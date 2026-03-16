@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Measurement Plan – zvolsi.info</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a1f5e;
+    --navy-dark: #13174a;
+    --red: #e8334a;
+    --red-light: #fdeaed;
+    --red-text: #a0162a;
+    --white: #ffffff;
+    --bg: #f7f7f8;
+    --border: #e4e4e8;
+    --text: #1a1a2e;
+    --muted: #6b6b80;
+    --funnel-blue: #dde8f7;
+    --funnel-blue-text: #1a3a6e;
+    --funnel-amber: #fef3e2;
+    --funnel-amber-text: #7a4a0a;
+    --funnel-green: #e2f5ec;
+    --funnel-green-text: #0a5a30;
+    --use-blue: #1a5fa0;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    color: var(--white);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-logo span {
+    background: var(--red);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .nav-link {
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .nav-link:hover { color: white; }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 3.5rem 2rem 3rem;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .hero-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 {
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 span { color: var(--red); }
+  .hero p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 520px;
+  }
+
+  /* MAIN */
+  main {
+    background: var(--bg);
+    padding: 2.5rem 2rem;
+  }
+
+  section { margin-bottom: 2.5rem; }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  /* FUNNEL */
+  .funnel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .funnel-steps {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .funnel-step {
+    flex: 1;
+    min-width: 110px;
+    border-radius: var(--radius-sm);
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .funnel-step.blue {
+    background: var(--funnel-blue);
+    color: var(--funnel-blue-text);
+  }
+  .funnel-step.amber {
+    background: var(--funnel-amber);
+    color: var(--funnel-amber-text);
+  }
+  .funnel-step.green {
+    background: var(--funnel-green);
+    color: var(--funnel-green-text);
+  }
+  .funnel-step-name {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .funnel-arrow {
+    display: flex;
+    align-items: center;
+    color: var(--muted);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .funnel-note {
+    margin-top: 1rem;
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    border-left: 3px solid var(--border);
+  }
+
+  /* TABLE */
+  .table-wrap {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead tr {
+    background: var(--navy);
+  }
+  thead th {
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--bg); }
+  tbody td {
+    padding: 14px 16px;
+    vertical-align: top;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  td.metric-name {
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  td.metric-name .badge {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 20px;
+    background: var(--red-light);
+    color: var(--red-text);
+    vertical-align: middle;
+    letter-spacing: .03em;
+  }
+  td.use-col {
+    color: var(--use-blue);
+    font-size: 13px;
+  }
+  td.desc-col {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    font-size: 12px;
+    padding: 1.5rem;
+  }
+  footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+  footer a:hover { color: white; }
+
+  @media (max-width: 700px) {
+    .hero h1 { font-size: 1.7rem; }
+    .funnel-steps { flex-direction: column; }
+    .funnel-arrow { transform: rotate(90deg); align-self: center; }
+    table { font-size: 12px; }
+    thead th, tbody td { padding: 10px 10px; }
+    td.metric-name { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://zvolsi.info" class="nav-logo">
+    Zvol si info
+    <span>Measurement Plan</span>
+  </a>
+  <a href="https://zvolsi.info" class="nav-link">← zpět na web</a>
+</nav>
+
+<div class="hero">
+  <div class="container">
+    <div class="hero-label">Webová analytika · KISK 2026</div>
+    <h1>Measurement Plan<br><span>zvolsi.info</span></h1>
+    <p>Co budeme měřit, proč to měřit a jak naměřená data využijeme ke zlepšení webu.</p>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+
+    <section>
+      <div class="section-title">Workshop funnel</div>
+      <div class="funnel">
+        <div class="funnel-steps">
+          <div class="funnel-step blue"><div class="funnel-step-name">Homepage</div></div>
+          <div class="funnel-arrow">›</div>
+          <div class="funnel-step blue"><div class="funnel-step-name">Přehled workshopů</div></div>
+          <div class="funnel-arrow">›</div>
+          <div class="funnel-step blue"><div class="funnel-step-name">Detail workshopu</div></div>
+          <div class="funnel-arrow">›</div>
+          <div class="funnel-step amber"><div class="funnel-step-name">Objednat workshop</div></div>
+          <div class="funnel-arrow">›</div>
+          <div class="funnel-step green"><div class="funnel-step-name">Odeslat zprávu ✓</div></div>
+        </div>
+        <div class="funnel-note">
+          Samotný počet odeslaných zpráv říká <em>kolik</em>. Funnel říká <em>kde ztrácíme lidi</em> — třeba 80 % odchází ještě před klikem na „Objednat workshop". To je jiný problém než malá návštěvnost.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">Metriky</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%">Metrika</th>
+              <th style="width:26%">Co měříme</th>
+              <th style="width:26%">Proč to měřit</th>
+              <th style="width:26%">Jak data využijeme</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="metric-name">Workshop funnel + poptávka <span class="badge">Klíčová</span></td>
+              <td class="desc-col">Celou cestu od homepage po odeslání formuláře na detailu workshopu.</td>
+              <td class="desc-col">Každé odeslání = potenciální zakázka. Funnel ukáže, ve kterém kroku ztrácíme zájemce.</td>
+              <td class="use-col">Pokud lidé odpadají na detailu workshopu, upravíme obsah stránky nebo viditelnost formuláře.</td>
+            </tr>
+            <tr>
+              <td class="metric-name">Newsletter signup <span class="badge">Klíčová</span></td>
+              <td class="desc-col">Odeslání přihlašovacího formuláře na homepage i ve footeru.</td>
+              <td class="desc-col">Roste databáze škol a učitelů — základ pro dlouhodobý kontakt a opakované objednávky.</td>
+              <td class="use-col">Porovnáme konverzní poměr homepage vs. footer — slabší místo lze lépe zvýraznit nebo přesunout.</td>
+            </tr>
+            <tr>
+              <td class="metric-name">Proklik na darování <span class="badge">Klíčová</span></td>
+              <td class="desc-col">Klik na „Podpořte nás" → odchod na darujme.cz.</td>
+              <td class="desc-col">Nejlepší dostupný signál zájmu o finanční podporu — samotné darování proběhne na externím webu.</td>
+              <td class="use-col">Nízký počet prokliků signalizuje, že tlačítko není dostatečně viditelné nebo přesvědčivé.</td>
+            </tr>
+            <tr>
+              <td class="metric-name">Zájem o dobrovolnictví <span class="badge">Klíčová</span></td>
+              <td class="desc-col">Klik na „Chci do týmu" → formulář pro zájemce o spolupráci.</td>
+              <td class="desc-col">Nábor dobrovolníků je pro neziskovku stejně důležitý jako finance. Web to zatím neměří.</td>
+              <td class="use-col">Při nízkém zájmu přehodnotíme umístění nebo viditelnost sekce pro nábor.</td>
+            </tr>
+            <tr>
+              <td class="metric-name">Stažení materiálu</td>
+              <td class="desc-col">Klik na stažení výukového materiálu na stránce /materialy.</td>
+              <td class="desc-col">Ukazuje zájem o konkrétní témata a míru dopadu webu i mimo workshopy.</td>
+              <td class="use-col">Nejstahovanější materiály odhalí témata s největším zájmem — podklad pro tvorbu nového obsahu.</td>
+            </tr>
+            <tr>
+              <td class="metric-name">Scroll depth — blog</td>
+              <td class="desc-col">Jak daleko čtenáři dočtou blogové články (25 / 50 / 75 / 90 %).</td>
+              <td class="desc-col">Pokud polovina čtenářů odchází po 25 %, je problém v obsahu nebo délce textu.</td>
+              <td class="use-col">Články s nízkým scroll depth zkrátíme nebo přepíšeme — ty s vysokým použijeme jako vzor.</td>
+            </tr>
+            <tr>
+              <td class="metric-name">Zájem o cílové skupiny</td>
+              <td class="desc-col">Klik na filtr školy / učitelé / senioři na přehledu workshopů.</td>
+              <td class="desc-col">Ukáže, která skupina generuje nejvíc zájmu. Vstup pro obsahovou strategii webu.</td>
+              <td class="use-col">Podceňovaná skupina = příležitost pro nový obsah nebo cílenou komunikaci.</td>
+            </tr>
+            <tr>
+              <td class="metric-name">Jazyková verze webu</td>
+              <td class="desc-col">Přechod na slovenskou nebo anglickou verzi webu.</td>
+              <td class="desc-col">Relevantní pro plánování rozsahu překladu a případnou expanzi aktivit na Slovensko.</td>
+              <td class="use-col">Vysoký podíl SK/EN návštěv = argument pro rozšíření přeloženého obsahu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  Webová analytika · MUNI · 2026 · <a href="https://zvolsi.info">zvolsi.info</a>
+</footer>
+
+</body>
+</html>
